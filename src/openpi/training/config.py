@@ -561,6 +561,2015 @@ _CONFIGS = [
     #
     # Inference Aloha configs.
     #
+    # TrainConfig(
+    #     name="pi05_Agilex_Cobot_Magic_collect_cups_right_lora",
+    #     exp_name="pi05_agilex",
+    #     num_workers=8,
+    #     # =========================
+    #     # PI0.5 MODEL
+    #     # =========================
+    #     model=pi0_config.Pi0Config(
+    #         pi05=True,
+    #         # LoRA
+    #         paligemma_variant="gemma_2b_lora",
+    #         action_expert_variant="gemma_300m_lora",
+    #         # pi05 推荐参数
+    #         action_horizon=16,
+    #         # Aloha 双臂通常 14
+    #         action_dim=32,
+    #         # 建议关闭
+    #         discrete_state_input=False,
+    #     ),
+
+    #     # =========================
+    #     # DATASET
+    #     # =========================
+    #     data=LeRobotAlohaDataConfig(
+    #         # 本地数据集名字
+    #         repo_id="Agilex_Cobot_Magic_collect_cups_right_0523",
+    #         # pi0/pi05 aloha 必须 True
+    #         adapt_to_pi=True,
+    #         # 关键：
+    #         # 使用 delta joint
+    #         use_delta_joint_actions=True,
+    #         repack_transforms=_transforms.Group(
+    #             inputs=[
+    #                 _transforms.RepackTransform(
+    #                     {
+    #                         "images": {
+    #                             "cam_high": "observation.images.image_top",
+    #                             "cam_left_wrist": "observation.images.image_left",
+    #                             "cam_right_wrist": "observation.images.image_right",
+    #                         },
+    #                         "state": "observation.state",
+    #                         "actions": "action",
+    #                         "prompt": "prompt",
+    #                     }
+    #                 )
+    #             ]
+    #         ),
+    #         base_config=DataConfig(
+    #             # local_files_only=True,
+    #             prompt_from_task=True,
+    #         ),
+
+    #         # 非常重要
+    #         assets=AssetsConfig(
+    #             # pi05 必须使用 pi05 assets
+    #             assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+    #             asset_id="trossen",
+    #         ),
+    #     ),
+
+    #     # =========================
+    #     # LoRA Freeze
+    #     # =========================
+    #     freeze_filter=pi0_config.Pi0Config(
+    #         pi05=True,
+    #         paligemma_variant="gemma_2b_lora",
+    #         action_expert_variant="gemma_300m_lora",
+    #     ).get_freeze_filter(),
+
+    #     # =========================
+    #     # WEIGHTS
+    #     # =========================
+    #     weight_loader=weight_loaders.CheckpointWeightLoader(
+    #         "gs://openpi-assets/checkpoints/pi05_base/params"
+    #     ),
+
+    #     # =========================
+    #     # PI0.5 推荐训练参数
+    #     # =========================
+    #     batch_size=8,
+    #     num_train_steps=100000,
+    #     lr_schedule=_optimizer.CosineDecaySchedule(
+    #         warmup_steps=100,                      # 快速预热
+    #         peak_lr=1e-4,                          # 更高的峰值学习率
+    #         decay_steps=100000,                    # 与 num_train_steps 匹配，LR 全程保持高位
+    #         decay_lr=1e-4,                         # 不衰减，保持高学习率
+    #     ),
+    #     optimizer=_optimizer.AdamW(
+    #         weight_decay=0.0,                      # 关闭权重衰减
+    #         b1=0.9,
+    #         b2=0.95,
+    #         eps=1e-8,
+    #         clip_gradient_norm=1.0,
+    #     ),
+    #     ema_decay=None,                            # 保持关闭
+    #     pytorch_training_precision="bfloat16",
+    #     fsdp_devices=1,
+    #     save_interval=1000,
+    #     log_interval=100,
+    #     keep_period=5000,
+    # ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_0610",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_0610",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_0610_mirrored",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_0610_mirrored",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_with_all_0610",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_with_all_0610",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_with_all_0610_mirrored",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_with_all_0610_mirrored",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_0610_high_batch",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_0610",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=32,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_with_all_0610_high_batch",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_with_all_0610",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=32,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_plate_with_all_0610_mirrored_high_batch",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_plate_with_all_0610_mirrored",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=32,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Put_sandwich_in_basket_0605_mirrored",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Put_sandwich_in_basket_0605_mirrored",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_smoothed",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_smoothed",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_merged_smoothed",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_merged_smoothed",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_mirrored_smoothed",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_mirrored_smoothed",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_merged",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_merged",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_merged_alternate",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_merged_alternate",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_merged_right_first",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_merged_right_first",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_base_merged_mirrored_first",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527_merged_mirrored_first",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=5e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_low_action_horizon",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=8,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=8,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=3e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_no_delta_joint",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=8,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=False,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=8,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=3e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_collect_cups_right_0527_lora_low_lr",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_collect_cups_right_0527",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=8,
+        optimizer=_optimizer.AdamW(
+            weight_decay=1e-4,
+            clip_gradient_norm=1.0
+        ),
+
+        lr_schedule=_optimizer.CosineDecaySchedule(
+            warmup_steps=1000,
+            peak_lr=1e-5,
+            decay_steps=30000,
+            decay_lr=1e-5,
+        ),
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
+    TrainConfig(
+        name="pi05_Agilex_Cobot_Magic_Put_the_bowl_on_the_plate_right_lora",
+        exp_name="pi05_agilex",
+        num_workers=8,
+        # =========================
+        # PI0.5 MODEL
+        # =========================
+        model=pi0_config.Pi0Config(
+            pi05=True,
+            # LoRA
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+            # pi05 推荐参数
+            action_horizon=16,
+            # Aloha 双臂通常 14
+            action_dim=32,
+            # 建议关闭
+            discrete_state_input=False,
+        ),
+
+        # =========================
+        # DATASET
+        # =========================
+        data=LeRobotAlohaDataConfig(
+            # 本地数据集名字
+            repo_id="Agilex_Cobot_Magic_Put_the_bowl_on_the_plate_right_0509",
+            # pi0/pi05 aloha 必须 True
+            adapt_to_pi=True,
+            # 关键：
+            # 使用 delta joint
+            use_delta_joint_actions=True,
+            repack_transforms=_transforms.Group(
+                inputs=[
+                    _transforms.RepackTransform(
+                        {
+                            "images": {
+                                "cam_high": "observation.images.image_top",
+                                "cam_left_wrist": "observation.images.image_left",
+                                "cam_right_wrist": "observation.images.image_right",
+                            },
+                            "state": "observation.state",
+                            "actions": "action",
+                            "prompt": "prompt",
+                        }
+                    )
+                ]
+            ),
+            base_config=DataConfig(
+                # local_files_only=True,
+                prompt_from_task=True,
+            ),
+
+            # 非常重要
+            assets=AssetsConfig(
+                # pi05 必须使用 pi05 assets
+                assets_dir="gs://openpi-assets/checkpoints/pi05_base/assets",
+                asset_id="trossen",
+            ),
+        ),
+
+        # =========================
+        # LoRA Freeze
+        # =========================
+        freeze_filter=pi0_config.Pi0Config(
+            pi05=True,
+            paligemma_variant="gemma_2b_lora",
+            action_expert_variant="gemma_300m_lora",
+        ).get_freeze_filter(),
+
+        # =========================
+        # WEIGHTS
+        # =========================
+        weight_loader=weight_loaders.CheckpointWeightLoader(
+            "gs://openpi-assets/checkpoints/pi05_base/params"
+        ),
+
+        # =========================
+        # PI0.5 推荐训练参数
+        # =========================
+        batch_size=16,
+        num_train_steps=30000,
+        pytorch_training_precision="bfloat16",
+        # LoRA 推荐关闭 EMA
+        ema_decay=None,
+        # A100 单卡
+        fsdp_devices=1,
+        save_interval=1000,
+        log_interval=100,
+        keep_period=5000,
+    ),
     TrainConfig(
         name="pi0_aloha",
         model=pi0_config.Pi0Config(),

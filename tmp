@@ -1,0 +1,15 @@
+XLA_FLAGS='--xla_gpu_autotune_level=0' uv run scripts/serve_policy.py policy:checkpoint \
+    --policy.config=pi05_Agilex_Cobot_Magic_Put_the_bowl_on_the_plate_left_lora \
+    --policy.dir=checkpoints/pi05_Agilex_Cobot_Magic_Put_the_bowl_on_the_plate_left_lora/pi05_test/29999
+
+XLA_FLAGS='--xla_gpu_autotune_level=0' uv run scripts/serve_policy.py policy:checkpoint \
+    --policy.config=pi05_Agilex_Put_sandwich_in_plate_with_all_0610    \
+    --policy.dir=checkpoints/test_0610/pi05_Agilex_Put_sandwich_in_plate_with_all_0610/pi05_test/20000
+
+
+XLA_FLAGS='--xla_gpu_autotune_level=0' uv run scripts/serve_policy.py \
+  --default-prompt 'Agilex_Cobot_Magic_collect_cups_left' \
+  policy:checkpoint \
+  --policy.config=pi05_Agilex_Put_sandwich_in_basket_0605_converted \
+  --policy.dir=checkpoints/test_0605/pi05_Agilex_Put_sandwich_in_basket_0605_converted/pi05_test/20000
+  
